@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos Sênior</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Outfit', sans-serif;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #1877F2 0%, #0D5BBF 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(24, 119, 242, 0.4);
+    }
+    .tab-inactive {
+      background: #E8F0FE;
+      color: #1877F2;
+    }
+    .tab-inactive:hover {
+      background: #D4E4FC;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #1877F2 0%, #0D5BBF 50%, #0A4A9E 100%);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(24, 119, 242, 0.2);
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div id="app" class="h-full w-full flex flex-col overflow-auto"><!-- Header -->
+   <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 hero-gradient rounded-xl flex items-center justify-center shadow-lg">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="site-title" class="text-xl font-bold text-gray-800">Cursos Sênior</h1>
+        <p class="text-xs text-gray-500">Aprendizado para todas as idades</p>
+       </div>
+      </div><!-- Navigation Tabs -->
+      <nav class="flex gap-2"><button id="tab-intro" onclick="switchTab('intro')" class="tab-active px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg> Início </button> <button id="tab-site" onclick="switchTab('site')" class="tab-inactive px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+        </svg> Meu Site </button>
+      </nav>
+     </div>
+    </div>
+   </header><!-- Content Area -->
+   <main class="flex-1"><!-- Intro Tab -->
+    <section id="content-intro" class="fade-in"><!-- Hero Section -->
+     <div class="hero-gradient text-white py-16 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+       <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm mb-6"><span>🎓</span> <span>Mais de 10.000 alunos satisfeitos</span>
+       </div>
+       <h2 id="welcome-title" class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Nunca é tarde para aprender!</h2>
+       <p id="welcome-subtitle" class="text-xl md:text-2xl text-blue-100 mb-8 max-w-2xl mx-auto">Cursos especialmente desenvolvidos para você que quer dominar a tecnologia no seu ritmo</p><button id="cta-button" onclick="switchTab('site')" class="pulse-soft bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 inline-flex items-center gap-3"> <span>Conhecer Cursos</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></button>
+      </div>
+     </div><!-- Features Section -->
+     <div class="py-16 px-4 bg-white">
+      <div class="max-w-6xl mx-auto">
+       <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-800 mb-4">Por que escolher nossos cursos?</h3>
+        <p class="text-gray-600 text-lg">Pensados especialmente para o público 50+</p>
+       </div>
+       <div class="grid md:grid-cols-3 gap-8"><!-- Card 1 -->
+        <div class="card-hover bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border border-blue-100">
+         <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6"><span class="text-4xl">📱</span>
+         </div>
+         <h4 class="text-xl font-bold text-gray-800 mb-3">Aprenda no Celular</h4>
+         <p class="text-gray-600 leading-relaxed">Domine WhatsApp, Facebook, Instagram e muito mais com explicações passo a passo</p>
+        </div><!-- Card 2 -->
+        <div class="card-hover bg-gradient-to-br from-green-50 to-white p-8 rounded-2xl border border-green-100">
+         <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6"><span class="text-4xl">🐢</span>
+         </div>
+         <h4 class="text-xl font-bold text-gray-800 mb-3">No Seu Ritmo</h4>
+         <p class="text-gray-600 leading-relaxed">Aulas calmas e detalhadas, sem pressa. Pause e repita quantas vezes precisar</p>
+        </div><!-- Card 3 -->
+        <div class="card-hover bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl border border-purple-100">
+         <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6"><span class="text-4xl">👨‍👩‍👧‍👦</span>
+         </div>
+         <h4 class="text-xl font-bold text-gray-800 mb-3">Suporte Humanizado</h4>
+         <p class="text-gray-600 leading-relaxed">Equipe pronta para tirar todas as suas dúvidas com paciência e carinho</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Courses Preview -->
+     <div class="py-16 px-4 bg-gray-50">
+      <div class="max-w-6xl mx-auto">
+       <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-800 mb-4">Nossos Cursos Mais Populares</h3>
+        <p class="text-gray-600 text-lg">Comece sua jornada digital hoje mesmo</p>
+       </div>
+       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Course 1 -->
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+         <div class="h-32 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center"><span class="text-6xl">📲</span>
+         </div>
+         <div class="p-5">
+          <h5 class="font-bold text-gray-800 mb-2">WhatsApp Completo</h5>
+          <p class="text-sm text-gray-600 mb-3">Mensagens, fotos, vídeos e chamadas</p>
+          <div class="flex items-center justify-between"><span class="text-green-600 font-bold">R$ 97</span> <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">12 aulas</span>
+          </div>
+         </div>
+        </div><!-- Course 2 -->
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+         <div class="h-32 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"><span class="text-6xl">👍</span>
+         </div>
+         <div class="p-5">
+          <h5 class="font-bold text-gray-800 mb-2">Facebook do Zero</h5>
+          <p class="text-sm text-gray-600 mb-3">Conecte-se com família e amigos</p>
+          <div class="flex items-center justify-between"><span class="text-blue-600 font-bold">R$ 87</span> <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">10 aulas</span>
+          </div>
+         </div>
+        </div><!-- Course 3 -->
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+         <div class="h-32 bg-gradient-to-br from-pink-400 to-purple-600 flex items-center justify-center"><span class="text-6xl">📸</span>
+         </div>
+         <div class="p-5">
+          <h5 class="font-bold text-gray-800 mb-2">Instagram Básico</h5>
+          <p class="text-sm text-gray-600 mb-3">Fotos, stories e reels explicados</p>
+          <div class="flex items-center justify-between"><span class="text-purple-600 font-bold">R$ 97</span> <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">14 aulas</span>
+          </div>
+         </div>
+        </div><!-- Course 4 -->
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+         <div class="h-32 bg-gradient-to-br from-red-400 to-orange-500 flex items-center justify-center"><span class="text-6xl">🎬</span>
+         </div>
+         <div class="p-5">
+          <h5 class="font-bold text-gray-800 mb-2">YouTube Fácil</h5>
+          <p class="text-sm text-gray-600 mb-3">Assista e encontre qualquer vídeo</p>
+          <div class="flex items-center justify-between"><span class="text-orange-600 font-bold">R$ 67</span> <span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full">8 aulas</span>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="text-center mt-10"><button onclick="switchTab('site')" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 inline-flex items-center gap-2 shadow-lg hover:shadow-xl"> <span>Ver Todos os Cursos</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+         </svg></button>
+       </div>
+      </div>
+     </div><!-- Testimonials -->
+     <div class="py-16 px-4 bg-white">
+      <div class="max-w-4xl mx-auto">
+       <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-800 mb-4">O que nossos alunos dizem</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-blue-50 p-6 rounded-2xl">
+         <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 bg-blue-200 rounded-full flex items-center justify-center text-2xl">
+           👩‍🦳
+          </div>
+          <div>
+           <p class="font-bold text-gray-800">Maria, 68 anos</p>
+           <p class="text-sm text-gray-600">São Paulo, SP</p>
+          </div>
+         </div>
+         <p class="text-gray-700 italic">"Finalmente consigo fazer videochamada com meus netos! As aulas são tão claras que aprendi em uma semana."</p>
+         <div class="flex gap-1 mt-3"><span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+         </div>
+        </div>
+        <div class="bg-green-50 p-6 rounded-2xl">
+         <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 bg-green-200 rounded-full flex items-center justify-center text-2xl">
+           👨‍🦳
+          </div>
+          <div>
+           <p class="font-bold text-gray-800">José, 72 anos</p>
+           <p class="text-sm text-gray-600">Belo Horizonte, MG</p>
+          </div>
+         </div>
+         <p class="text-gray-700 italic">"Meus filhos não acreditaram quando mandei a primeira foto pelo WhatsApp! Muito obrigado pela paciência."</p>
+         <div class="flex gap-1 mt-3"><span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Footer -->
+     <footer class="hero-gradient text-white py-10 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><span class="text-xl">📚</span>
+        </div><span class="text-xl font-bold">Cursos Sênior</span>
+       </div>
+       <p class="text-blue-100 mb-6">Transformando vidas através da educação digital</p>
+       <div class="flex justify-center gap-4"><a href="#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"> <span>📧</span> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"> <span>📱</span> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"> <span>💬</span> </a>
+       </div>
+       <p class="text-sm text-blue-200 mt-6">© 2024 Cursos Sênior. Todos os direitos reservados.</p>
+      </div>
+     </footer>
+    </section><!-- Site Tab (Iframe) -->
+    <section id="content-site" class="hidden h-full fade-in">
+     <div id="iframe-container" class="h-full w-full flex flex-col">
+      <div id="iframe-placeholder" class="flex-1 flex flex-col items-center justify-center bg-gray-100 p-8">
+       <div class="text-center max-w-md">
+        <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+         <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+         </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Adicione seu site aqui</h3>
+        <p class="text-gray-600 mb-6">Use o painel de edição para inserir a URL do seu site e ele aparecerá nesta área.</p>
+        <div class="bg-white p-4 rounded-xl border border-gray-200">
+         <p class="text-sm text-gray-500">💡 <strong>Dica:</strong> Clique no botão de edição e insira a URL completa do seu site (ex: https://seusite.com)</p>
+        </div>
+       </div>
+      </div><iframe id="external-iframe" class="hidden flex-1 w-full border-0" title="Seu Site"></iframe>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: 'Cursos Sênior',
+      welcome_title: 'Nunca é tarde para aprender!',
+      welcome_subtitle: 'Cursos especialmente desenvolvidos para você que quer dominar a tecnologia no seu ritmo',
+      cta_button_text: 'Conhecer Cursos',
+      iframe_url: '',
+      primary_color: '#1877F2',
+      secondary_color: '#0D5BBF',
+      text_color: '#1F2937',
+      background_color: '#F9FAFB',
+      accent_color: '#FFFFFF'
+    };
+
+    let config = { ...defaultConfig };
+    let currentTab = 'intro';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const introTab = document.getElementById('tab-intro');
+      const siteTab = document.getElementById('tab-site');
+      const introContent = document.getElementById('content-intro');
+      const siteContent = document.getElementById('content-site');
+
+      if (tab === 'intro') {
+        introTab.className = 'tab-active px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2';
+        siteTab.className = 'tab-inactive px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2';
+        introContent.classList.remove('hidden');
+        siteContent.classList.add('hidden');
+      } else {
+        siteTab.className = 'tab-active px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2';
+        introTab.className = 'tab-inactive px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 flex items-center gap-2';
+        siteContent.classList.remove('hidden');
+        introContent.classList.add('hidden');
+      }
+    }
+
+    function updateIframe(url) {
+      const placeholder = document.getElementById('iframe-placeholder');
+      const iframe = document.getElementById('external-iframe');
+      
+      if (url && url.trim() !== '') {
+        let formattedUrl = url.trim();
+        if (!formattedUrl.startsWith('http://') && !formattedUrl.startsWith('https://')) {
+          formattedUrl = 'https://' + formattedUrl;
+        }
+        iframe.src = formattedUrl;
+        iframe.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        iframe.classList.add('hidden');
+        iframe.src = '';
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('welcome-title').textContent = config.welcome_title || defaultConfig.welcome_title;
+      document.getElementById('welcome-subtitle').textContent = config.welcome_subtitle || defaultConfig.welcome_subtitle;
+      
+      const ctaButton = document.getElementById('cta-button');
+      ctaButton.querySelector('span').textContent = config.cta_button_text || defaultConfig.cta_button_text;
+      
+      updateIframe(config.iframe_url);
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['site_title', cfg.site_title || defaultConfig.site_title],
+        ['welcome_title', cfg.welcome_title || defaultConfig.welcome_title],
+        ['welcome_subtitle', cfg.welcome_subtitle || defaultConfig.welcome_subtitle],
+        ['cta_button_text', cfg.cta_button_text || defaultConfig.cta_button_text],
+        ['iframe_url', cfg.iframe_url || defaultConfig.iframe_url]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c6dcdf0a399cb49',t:'MTc2OTkxMDY5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
